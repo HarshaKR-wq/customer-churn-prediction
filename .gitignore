@@ -1,0 +1,37 @@
+
+# Dataset files
+data/raw/
+data/processed/
+
+# Machine learning models
+models/
+*.pkl
+*.joblib
+*.model
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
