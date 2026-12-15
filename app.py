@@ -22,8 +22,19 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-.main {
-    background-color: #f5f7fb;
+/* GLOBAL DARK THEME */
+
+.stApp {
+    background-color: #171717;
+    color: #f8fafc;
+}
+
+[data-testid="stAppViewContainer"] {
+    background-color: #171717;
+}
+
+[data-testid="stHeader"] {
+    background-color: rgba(23, 23, 23, 0.95);
 }
 
 .block-container {
@@ -31,6 +42,8 @@ st.markdown("""
     padding-bottom: 2rem;
     max-width: 1200px;
 }
+
+/* HEADER */
 
 .hero {
     background: linear-gradient(120deg, #172554, #2563eb);
@@ -52,20 +65,56 @@ st.markdown("""
     margin-bottom: 0;
 }
 
+/* SECTION HEADINGS */
+
 .section-title {
     font-size: 21px;
     font-weight: 700;
-    color: #172554;
+    color: #f1f5f9;
     margin-top: 20px;
     margin-bottom: 15px;
 }
 
-div[data-testid="stMetric"] {
-    background-color: white;
-    border: 1px solid #e5e7eb;
-    padding: 18px;
-    border-radius: 12px;
+h1, h2, h3, h4, p, label {
+    color: #f1f5f9;
 }
+
+/* METRIC CARDS */
+
+div[data-testid="stMetric"] {
+    background-color: #262626 !important;
+    border: 1px solid #404040 !important;
+    padding: 20px !important;
+    border-radius: 14px !important;
+}
+
+/* Metric labels */
+
+div[data-testid="stMetric"] label,
+div[data-testid="stMetricLabel"],
+div[data-testid="stMetricLabel"] p {
+    color: #cbd5e1 !important;
+    opacity: 1 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+/* Metric values */
+
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] > div {
+    color: #ffffff !important;
+    font-size: 30px !important;
+    font-weight: 700 !important;
+}
+
+/* Metric delta */
+
+div[data-testid="stMetricDelta"] {
+    color: #93c5fd !important;
+}
+
+/* PREDICTION RESULT CARDS */
 
 .result-card {
     padding: 25px;
@@ -91,9 +140,27 @@ div[data-testid="stMetric"] {
     margin-bottom: 8px;
 }
 
+.result-card p {
+    color: inherit !important;
+}
+
+/* EXPANDER AND DATAFRAME */
+
+div[data-testid="stExpander"] {
+    border: 1px solid #404040;
+    border-radius: 12px;
+}
+
+div[data-testid="stDataFrame"] {
+    border: 1px solid #404040;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+
 .footer {
     text-align: center;
-    color: #64748b;
+    color: #9ca3af;
     padding-top: 35px;
     font-size: 13px;
 }
@@ -149,9 +216,7 @@ with st.form("customer_form"):
 
     st.divider()
 
-    # ----------------------------------------------
     # CUSTOMER DEMOGRAPHICS
-    # ----------------------------------------------
 
     st.markdown(
         '<div class="section-title">🧑 Customer Demographics</div>',
@@ -184,9 +249,7 @@ with st.form("customer_form"):
 
     st.divider()
 
-    # ----------------------------------------------
     # PHONE AND INTERNET SERVICES
-    # ----------------------------------------------
 
     st.markdown(
         '<div class="section-title">🌐 Phone & Internet Services</div>',
@@ -244,9 +307,7 @@ with st.form("customer_form"):
 
     st.divider()
 
-    # ----------------------------------------------
     # ACCOUNT AND BILLING
-    # ----------------------------------------------
 
     st.markdown(
         '<div class="section-title">💳 Account & Billing</div>',
@@ -307,6 +368,7 @@ with st.form("customer_form"):
 if submitted:
 
     # Tenure Group
+
     tenure_group = pd.cut(
         [tenure],
         bins=[-1, 12, 24, 48, 72],
@@ -319,6 +381,7 @@ if submitted:
     )[0]
 
     # Monthly Charges Group
+
     monthly_charges_group = pd.cut(
         [monthly_charges],
         bins=[
@@ -331,6 +394,7 @@ if submitted:
     )[0]
 
     # Service Count
+
     service_values = [
         online_security,
         online_backup,
@@ -475,7 +539,9 @@ if submitted:
         st.markdown("""
         <div class="result-card result-churn">
             <h2>⚠️ Customer Likely to Churn</h2>
-            <p>The model predicts that this customer may leave the service.</p>
+            <p>
+                The model predicts that this customer may leave the service.
+            </p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -484,7 +550,9 @@ if submitted:
         st.markdown("""
         <div class="result-card result-stay">
             <h2>✅ Customer Likely to Stay</h2>
-            <p>The model predicts that this customer is likely to remain.</p>
+            <p>
+                The model predicts that this customer is likely to remain.
+            </p>
         </div>
         """, unsafe_allow_html=True)
 
