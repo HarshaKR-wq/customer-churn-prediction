@@ -1,24 +1,20 @@
 # Project Context: Customer Churn Prediction System
 
-This document provides technical context for AI assistants and developers working on this project.
+This document contains the technical details, implementation decisions, model results, and development status of the Customer Churn Prediction System.
 
-Its purpose is to preserve the project's implementation details, decisions, current progress, and future development plans.
+It is intended to help AI assistants and developers understand the existing project and continue development without repeating completed work or introducing unnecessary changes.
 
-## 1. Project Identity
+## 1. Project Information
 
-**Project name:** Customer Churn Prediction System
+- **Project:** Customer Churn Prediction System
+- **Repository:** https://github.com/HarshaKR-wq/customer-churn-prediction
+- **Live Application:** https://customer-churn-prediction-ormpatxrajp3k7mywzxgcj.streamlit.app/
+- **Dataset:** IBM Telco Customer Churn
+- **Primary Model:** Tuned Logistic Regression
+- **Application:** Streamlit
+- **Deployment:** Streamlit Community Cloud
 
-**Repository:** https://github.com/HarshaKR-wq/customer-churn-prediction
-
-**Primary objective:** Predict whether a telecom customer is likely to churn using machine learning.
-
-**Dataset:** IBM Telco Customer Churn
-
-**Primary model:** Tuned Logistic Regression
-
-**Application:** Streamlit
-
-## Technology Stack
+## 2. Technology Stack
 
 - **Programming:** Python
 - **Data Analysis:** Pandas, NumPy
@@ -26,7 +22,7 @@ Its purpose is to preserve the project's implementation details, decisions, curr
 - **Machine Learning:** Scikit-learn, XGBoost
 - **Preprocessing:** StandardScaler, OneHotEncoder, OrdinalEncoder, ColumnTransformer, Pipelines
 - **Model Optimization:** GridSearchCV, 5-Fold Cross-Validation, Hyperparameter Tuning, L1 Regularization, Feature Selection
-- **Model Evaluation:** Accuracy, Precision, Recall, F1 Score, ROC-AUC, Confusion Matrix
+- **Evaluation:** Accuracy, Precision, Recall, F1 Score, ROC-AUC, Confusion Matrix
 - **Deployment:** Streamlit, Joblib
 - **Tools:** Jupyter Notebook, VS Code, Git, GitHub
 
@@ -42,15 +38,15 @@ Target column:
 
 Target encoding:
 
-- `0` = No churn
-- `1` = Churn
+- 0 = No churn
+- 1 = Churn
 
 Class distribution:
 
 | Target | Count | Percentage |
 |---|---:|---:|
-| 0 | 5174 | 73.46% |
-| 1 | 1869 | 26.54% |
+| 0 | 5,174 | 73.46% |
+| 1 | 1,869 | 26.54% |
 
 The dataset contains customer demographics, account information, services, contract details, and billing information.
 
@@ -64,13 +60,13 @@ Completed tasks:
 - Converted `TotalCharges` to numeric.
 - Handled 11 blank `TotalCharges` values by converting them to zero.
 - Encoded selected binary columns.
-- Preserved categorical values such as `No phone service` and `No internet service`.
+- Preserved `No phone service` and `No internet service` as valid categories.
 
 Important decisions:
 
-- `customerID` is not used as a model feature.
-- `MultipleLines` remains categorical because it contains `No phone service`.
-- `TotalCharges` is not expected to equal `tenure * MonthlyCharges` exactly because monthly charges can change over time.
+- `customerID` is excluded from model input features.
+- `MultipleLines` remains categorical.
+- `TotalCharges` is not expected to equal `tenure * MonthlyCharges` exactly because monthly charges may change over time.
 
 Cleaned dataset:
 
@@ -78,7 +74,7 @@ Cleaned dataset:
 
 ## 5. Exploratory Data Analysis
 
-Completed analysis:
+Completed:
 
 - Target distribution
 - Churn by demographic features
@@ -94,12 +90,12 @@ Completed analysis:
 
 Important findings:
 
-- Month-to-month contracts have a churn rate of approximately 42.71%.
-- One-year contracts have a churn rate of approximately 11.27%.
-- Two-year contracts have a churn rate of approximately 2.83%.
-- Senior citizens have a higher churn rate than non-senior customers.
+- Month-to-month contract churn: approximately 42.71%.
+- One-year contract churn: approximately 11.27%.
+- Two-year contract churn: approximately 2.83%.
+- Senior citizens have higher churn rates.
 - Short-tenure customers are more likely to churn.
-- Customers without online security and technical support have higher churn rates.
+- Customers without online security and technical support show higher churn rates.
 - Electronic check users have a churn rate of approximately 45.29%.
 
 Correlation with churn:
@@ -114,19 +110,13 @@ Correlation with churn:
 | Partner | -0.150 |
 | Dependents | -0.164 |
 
-Cramér's V showed stronger associations between churn and:
+Cramér's V identified stronger associations between churn and Contract, OnlineSecurity, TechSupport, InternetService, and PaymentMethod.
 
-- Contract
-- OnlineSecurity
-- TechSupport
-- InternetService
-- PaymentMethod
-
-These are associations, not proof of causation.
+These associations do not establish causation.
 
 ## 6. Feature Engineering
 
-Created three new features.
+Three features were created.
 
 ### TenureGroup
 
@@ -159,7 +149,7 @@ Counts the number of services marked `Yes` across:
 - StreamingTV
 - StreamingMovies
 
-Do not include `PhoneService` or `InternetService` in this count.
+Do not include PhoneService or InternetService in this count.
 
 Final engineered dataset:
 
@@ -171,10 +161,9 @@ Shape:
 
 ## 7. Data Preprocessing
 
-Features:
+Input features: 22
 
-- 22 input features
-- 1 target feature
+Target: Churn
 
 Train-test split:
 
@@ -190,8 +179,8 @@ train_test_split(
 
 Result:
 
-- X_train: 5634 rows
-- X_test: 1409 rows
+- X_train: 5,634 rows
+- X_test: 1,409 rows
 
 Feature groups:
 
@@ -244,7 +233,7 @@ Processed feature count:
 
 Important: During cross-validation and model tuning, preprocessing must remain inside the Scikit-learn Pipeline to prevent data leakage.
 
-## 8. Model Training
+## 8. Model Training and Comparison
 
 Initial models evaluated:
 
@@ -256,7 +245,7 @@ Initial models evaluated:
 - Support Vector Machine
 - Decision Tree
 
-Initial comparison:
+Initial model results:
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
@@ -270,7 +259,7 @@ Initial comparison:
 
 ## 9. Hyperparameter Tuning
 
-GridSearchCV was applied to:
+GridSearchCV with five-fold cross-validation was applied to:
 
 - Logistic Regression
 - Gaussian Naive Bayes
@@ -292,9 +281,11 @@ Settings:
 - n_jobs = -1
 - verbose = 1
 
-The Logistic Regression tuning selected parameters based on cross-validation F1 score.
+The Logistic Regression model was selected using cross-validation F1 score.
 
-Tuned model comparison:
+The tuning experiment compared different regularization strengths and class-weight settings.
+
+## 10. Tuned Model Comparison
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
@@ -302,17 +293,13 @@ Tuned model comparison:
 | Naive Bayes | 69.62% | 46.03% | 83.69% | 59.39% | 81.12% |
 | XGBoost | 80.06% | 65.98% | 51.34% | 57.74% | 84.55% |
 
-## 10. Selected Model
+The tuned Logistic Regression model achieved the highest F1 score among the tuned candidates.
+
+## 11. Selected Model and Evaluation
 
 Selected model:
 
 **Tuned Logistic Regression**
-
-Reason:
-
-- Highest F1 score among the tuned candidates.
-- Strong churn recall.
-- Suitable balance between precision and recall for the project's chosen objective.
 
 Final test metrics:
 
@@ -321,7 +308,7 @@ Final test metrics:
 | Accuracy | 74.02% |
 | Precision | 50.69% |
 | Recall | 78.88% |
-| F1 | 61.72% |
+| F1 Score | 61.72% |
 | ROC-AUC | 84.02% |
 
 Confusion matrix:
@@ -338,92 +325,112 @@ Interpretation:
 - False negatives: 79
 - True positives: 295
 
-The model catches a relatively high proportion of actual churners, but it also produces false positives.
+The model prioritizes identifying churners, achieving relatively high recall at the cost of additional false positives.
 
-## 11. Feature Selection Experiment
+## 12. Feature Selection Experiment
 
 Used L1-based feature selection with `SelectFromModel`.
 
 Results:
 
-- Selected 35 of 44 processed features.
+- Selected 35 out of 44 processed features.
 - Combined feature selection and Logistic Regression tuning were tested.
-- Best CV F1 was approximately 63.33%.
+- Best cross-validation F1 was approximately 63.33%.
 - Test F1 was approximately 61.84%.
 
-The original tuned Logistic Regression pipeline was retained because the feature-selection experiment did not provide a meaningful improvement.
+The original tuned Logistic Regression pipeline was retained because feature selection did not provide a meaningful improvement.
 
-Feature selection and hyperparameter tuning are maintained as separate experiments.
+Feature selection and hyperparameter tuning were maintained as separate experiments.
 
-## 12. Saved Model
+## 13. Saved Model
 
-Primary saved model:
+Primary model:
 
 `models/logistic_regression_tuned.joblib`
 
-The saved object is a complete Scikit-learn Pipeline containing:
+This is a complete Scikit-learn Pipeline containing:
 
 1. Preprocessor
 2. Logistic Regression model
 
-Important:
+Important implementation details:
 
-- The pipeline expects the original 22 engineered input features.
+- Expects the original 22 engineered input features.
 - Do not manually scale or one-hot encode input data before prediction.
 - Pass a DataFrame with the correct feature names.
 - The pipeline performs preprocessing internally.
-- Use `predict_proba()` for churn probabilities.
-- Class `1` represents churn.
+- Class 1 represents churn.
+- Use `predict_proba()` to obtain prediction probabilities.
 
-The separately saved preprocessor is:
+Separately saved preprocessor:
 
 `models/preprocessor.joblib`
 
-## 13. Streamlit Application
+## 14. Streamlit Application
 
-Main application file:
+Main application:
 
 `app.py`
 
 The application:
 
 - Loads the saved Logistic Regression pipeline.
-- Collects customer details through an interactive form.
+- Collects customer information through an interactive form.
 - Generates engineered features.
-- Creates a DataFrame with the expected 22 input columns.
+- Creates a DataFrame containing the expected 22 input features.
 - Predicts customer churn.
 - Displays churn and stay probabilities.
 
-Feature engineering in Streamlit must exactly match training.
-
-### Input feature requirements
-
-The application must generate:
-
-- TenureGroup
-- MonthlyChargesGroup
-- ServiceCount
-
-The six services counted for ServiceCount must match the feature engineering notebook.
+Feature engineering in Streamlit must exactly match the training notebook.
 
 ### Prediction interpretation
 
-```text
-Prediction 0 = Customer likely to stay
-Prediction 1 = Customer likely to churn
-```
+- Prediction 0 = Customer likely to stay.
+- Prediction 1 = Customer likely to churn.
 
 Churn probability must correspond to class 1.
 
-The model is loaded using Joblib and cached with Streamlit's `st.cache_resource`.
+The model is loaded using Joblib and cached using Streamlit's `st.cache_resource`.
 
-Run locally:
+## 15. Live Deployment
 
-```bash
-streamlit run app.py
+**Platform:** Streamlit Community Cloud
+
+**Deployment status:** Successfully deployed.
+
+**Live application:**
+
+https://customer-churn-prediction-ormpatxrajp3k7mywzxgcj.streamlit.app/
+
+**GitHub repository:**
+
+https://github.com/HarshaKR-wq/customer-churn-prediction
+
+Deployment configuration:
+
+- Branch: main
+- Main file: app.py
+- Dependencies: requirements.txt
+- Saved model: models/logistic_regression_tuned.joblib
+
+The application is publicly accessible through its Streamlit URL.
+
+## 16. Application Screenshots
+
+Screenshots should be stored in:
+
+```text
+screenshots/
+├── app_home.png
+└── churn_prediction.png
 ```
 
-## 14. Current Repository Structure
+- `app_home.png`: Main Streamlit application interface.
+- `churn_prediction.png`: Example customer prediction result.
+
+These screenshots are also referenced in the README.
+
+## 17. Current Repository Structure
 
 ```text
 customer-churn-prediction/
@@ -444,12 +451,16 @@ customer-churn-prediction/
 │
 ├── src/
 ├── reports/
-└── dashboard/
+├── dashboard/
+│
+└── screenshots/
+    ├── app_home.png
+    └── churn_prediction.png
 ```
 
 Check the actual repository before assuming every listed directory contains completed files.
 
-## 15. Current Project Status
+## 18. Project Progress
 
 ### Completed
 
@@ -458,54 +469,59 @@ Check the actual repository before assuming every listed directory contains comp
 - Feature Engineering
 - Data Preprocessing
 - Initial model comparison
+- Cross-validation
 - Hyperparameter tuning
 - Feature selection experiment
 - Final model selection
+- Model evaluation
 - Model serialization
 - Streamlit application
 - Local application testing
-- GitHub repository setup
-- Requirements file
+- GitHub repository
+- Streamlit Community Cloud deployment
+- Project documentation
 
 ### Planned Improvements
 
-- SHAP model explainability.
-- Feature-level explanations for individual predictions.
+- SHAP-based model explainability.
+- Individual customer prediction explanations.
 - Customer retention recommendations.
-- Deployment using Streamlit Community Cloud.
-- Final documentation and project presentation.
+- Further model optimization and evaluation.
 
-Do not describe planned features as completed unless they have actually been implemented.
+Do not describe planned features as completed until they are implemented.
 
-## 16. Instructions for AI Assistants
+## 19. Instructions for AI Assistants
 
-When helping with this project:
+When working on this project:
 
-1. Read this file before suggesting changes.
+1. Read this document before suggesting changes.
 2. Preserve the existing project architecture unless a change is necessary.
-3. Do not assume planned features have already been implemented.
-4. Do not change the selected model without explaining why.
-5. Ensure Streamlit feature engineering matches the training notebook.
-6. Avoid preprocessing the input twice.
-7. Keep the saved model compatible with the installed Scikit-learn version.
-8. Explain technical concepts in beginner-friendly language.
-9. Avoid unnecessary code and unrelated features.
-10. When teaching, explain the purpose and context before asking the developer to implement something.
+3. Do not repeat completed work unnecessarily.
+4. Do not assume planned features are implemented.
+5. Do not change the selected model without explaining why.
+6. Ensure Streamlit feature engineering matches the training notebook.
+7. Avoid preprocessing input data twice.
+8. Maintain compatibility between the saved model and installed Scikit-learn version.
+9. Explain concepts in beginner-friendly language.
+10. Avoid unnecessary code and unrelated features.
 
 The developer prefers to write code independently and receive explanations and implementation guidance rather than complete code unless explicitly requested.
 
-## 17. Resume and Portfolio Guidance
+## 20. Resume and Portfolio Guidance
 
-Describe this as a machine learning classification project involving:
+Describe this project using:
 
-- Customer churn analysis
+- Customer churn prediction
+- Exploratory data analysis
 - Feature engineering
 - Data preprocessing
 - Classification model comparison
-- Cross-validation and hyperparameter tuning
+- Cross-validation
+- Hyperparameter tuning
+- Feature selection
 - Model evaluation
-- Streamlit deployment/application development
+- Streamlit application development and deployment
 
-Use the measured model metrics accurately.
+Use the actual measured model results.
 
-Do not claim production deployment, SHAP explanations, or automated retention recommendations until those features are implemented.
+Do not claim production-scale deployment, SHAP explainability, or automated retention recommendations until those features are implemented.
