@@ -1,14 +1,4 @@
 
-# Dataset files
-data/raw/
-data/processed/
-
-# Machine learning models
-models/
-*.pkl
-*.joblib
-*.model
-
 # Python environments
 .venv/
 venv/
